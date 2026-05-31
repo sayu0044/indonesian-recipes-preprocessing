@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laporan Praktikum Preprocessing Resep Indonesia</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f7f2;
+      --paper: #ffffff;
+      --ink: #1f2933;
+      --muted: #5f6c7b;
+      --line: #d8dee4;
+      --accent: #2a9d8f;
+      --accent-dark: #1f756b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 32px auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(31, 41, 51, 0.08);
+    }
+    h1, h2 { line-height: 1.25; }
+    h1 { margin: 0 0 8px; font-size: 30px; color: var(--accent-dark); }
+    h2 { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); }
+    p { margin: 10px 0; }
+    .lead { color: var(--muted); font-size: 17px; margin-bottom: 22px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0 22px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 14px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    th { background: #edf7f5; color: #163f3a; text-align: left; }
+    tr:nth-child(even) td { background: #fafafa; }
+    code {
+      background: #eef2f3;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    ul { padding-left: 22px; }
+    .note {
+      border-left: 4px solid var(--accent);
+      background: #effaf8;
+      padding: 12px 14px;
+      margin: 16px 0;
+    }
+    img {
+      max-width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Laporan Praktikum Preprocessing Dataset Resep Makanan Indonesia</h1>
+  <p class="lead">Versi HTML ini dibuat agar hasil preprocessing lebih mudah dibaca, dengan tabel ringkas dan teks panjang yang otomatis wrap.</p>
+
+  <h2>Ringkasan Dataset</h2>
+  <div class="table-wrap"><table><thead><tr><th>Metrik</th><th>Nilai</th></tr></thead><tbody><tr><td>Jumlah baris dataset</td><td>9812</td></tr><tr><td>Jumlah kolom dataset</td><td>5</td></tr><tr><td>Jumlah asal daerah unik</td><td>27</td></tr><tr><td>Jumlah stopword</td><td>72</td></tr><tr><td>Jumlah aturan normalisasi</td><td>34</td></tr><tr><td>Stemming aktif</td><td>Tidak</td></tr></tbody></table></div>
+  <p>Dataset utama adalah <code>indonesian recipes all.xlsx</code>. Jumlah data sebelum dan sesudah preprocessing tetap sama, yaitu 9812 baris.</p>
+
+  <h2>Missing Value Awal</h2>
+  <div class="table-wrap"><table><thead><tr><th>kolom</th><th>jumlah_missing</th></tr></thead><tbody><tr><td>judul</td><td>0</td></tr><tr><td>bahan</td><td>0</td></tr><tr><td>langkah</td><td>56</td></tr><tr><td>link</td><td>8</td></tr><tr><td>asal</td><td>0</td></tr></tbody></table></div>
+
+  <h2>Tahapan Preprocessing</h2>
+  <ul>
+    <li><strong>Case folding:</strong> mengubah semua teks menjadi huruf kecil.</li>
+    <li><strong>Cleaning:</strong> menghapus URL, simbol, angka, tanda baca berlebih, karakter aneh, dan spasi ganda.</li>
+    <li><strong>Tokenizing:</strong> memecah teks menjadi kata-kata.</li>
+    <li><strong>Stopword removal:</strong> menghapus kata umum, aksi memasak, dan satuan takaran yang kurang penting.</li>
+    <li><strong>Stemming:</strong> tersedia sebagai opsi, tetapi default nonaktif agar nama bahan tetap natural.</li>
+  </ul>
+
+  <h2>Contoh Normalisasi</h2>
+  <div class="table-wrap"><table><thead><tr><th>Istilah awal</th><th>Hasil</th></tr></thead><tbody><tr><td>cabe / cabe merah / cabai merah keriting</td><td>cabai</td></tr><tr><td>sereh</td><td>serai</td></tr><tr><td>laos</td><td>lengkuas</td></tr><tr><td>bw merah / bamer</td><td>bawang merah</td></tr><tr><td>bw putih / baput</td><td>bawang putih</td></tr></tbody></table></div>
+
+  <h2>Contoh Sebelum dan Sesudah</h2>
+  <p class="note">Tabel ini memakai preview agar mudah dibaca. Data lengkap tetap tersedia di CSV utama.</p>
+  <div class="table-wrap"><table><thead><tr><th>judul</th><th>asal</th><th>teks_awal_preview</th><th>tokens_filtered_preview</th><th>teks_normalisasi_preview</th></tr></thead><tbody><tr><td>Asam Padeh Ikan</td><td>aceh</td><td>Asam Padeh Ikan kepala kakap dan tulangannya, jeruk nipis, ambil airnya, kecap ikan, minyak goreng, air, Garam dan kaldu ayam bubuk, bawang merah, bawang put...</td><td>asam padeh ikan kepala kakap tulangannya jeruk nipis airnya kecap ikan minyak garam kaldu ayam bubuk bawang merah bawang putih kemiri kunyit cabe merah besar...</td><td>asam padeh ikan kepala kakap tulangannya jeruk nipis airnya kecap ikan minyak garam kaldu ayam bawang merah bawang putih kemiri kunyit cabai cabai lengkuas t...</td></tr><tr><td>Asam padeh ikan tongkol</td><td>aceh</td><td>Asam padeh ikan tongkol ikan tongkol, cabe merah, cabe rawit, Nawang putih, bawang merah, lengkuas, kunyit, jahe, sereh, daun salam, asam kandis, Garam, air,...</td><td>asam padeh ikan tongkol ikan tongkol cabe merah cabe rawit nawang putih bawang merah lengkuas kunyit jahe sereh daun salam asam kandis garam penyedap rasa gu...</td><td>asam padeh ikan tongkol ikan tongkol cabai cabai rawit nawang putih bawang merah lengkuas kunyit jahe serai daun salam asam kandis garam penyedap gula cabai...</td></tr><tr><td>Asam Padeh Daging</td><td>aceh</td><td>Asam Padeh Daging daging sapi, kentang, air minum, cabai merah, bw merah, bw putih, jahe, ketumbar bubuk, daun salam, daun jeruk, sereh, laos, asam kandis, G...</td><td>asam padeh daging daging sapi kentang minum cabai merah bw merah bw putih jahe ketumbar bubuk daun salam daun jeruk sereh laos asam kandis garam penyedap min...</td><td>asam padeh daging daging sapi kentang minum cabai bawang merah bawang putih jahe ketumbar bubuk daun salam daun jeruk serai lengkuas asam kandis garam penyed...</td></tr><tr><td>Asam Padeh Ikan Padang</td><td>aceh</td><td>Asam Padeh Ikan Padang ikan padang, tomat, garam, kaldu bubuk, air, daun salam, daun kunyit, daun jeruk, daun ruku-ruku, cabe merah, kunyit, jahe, bawang put...</td><td>asam padeh ikan padang ikan padang tomat garam kaldu bubuk daun salam daun kunyit daun jeruk daun ruku-ruku cabe merah kunyit jahe bawang putih bawang merah...</td><td>asam padeh ikan padang ikan padang tomat garam kaldu daun salam daun kunyit daun jeruk daun ruku-ruku cabai kunyit jahe bawang putih bawang merah ketumbar bu...</td></tr><tr><td>Ayam Tangkap (Aceh)</td><td>aceh</td><td>Ayam Tangkap (Aceh) ayam, daun pandan ikat simpul, daun kari, lengkuas, air asam jawa, air kelapa, garam, bawang putih, ketumbar, merica butiran, kunyit, dau...</td><td>ayam tangkap aceh ayam daun pandan ikat simpul daun kari lengkuas asam jawa kelapa garam bawang putih ketumbar merica butiran kunyit daun kari petiki daunnya...</td><td>ayam tangkap aceh ayam daun pandan ikat simpul daun kari lengkuas asam kelapa garam bawang putih ketumbar merica butiran kunyit daun kari petiki daunnya daun...</td></tr><tr><td>Ayam Tangkap |Khas Aceh</td><td>aceh</td><td>Ayam Tangkap |Khas Aceh daging ayam |bagian dan dada diungkep, bawang merah, bawang putih, ketumbar bubuk, bubuk merica, bubuk kunyit, jahe geprek, garam dan...</td><td>ayam tangkap khas aceh daging ayam dada diungkep bawang merah bawang putih ketumbar bubuk bubuk merica bubuk kunyit jahe geprek garam gula kelapa daun pandan...</td><td>ayam tangkap khas aceh daging ayam dada diungkep bawang merah bawang putih ketumbar bubuk bubuk merica bubuk kunyit jahe garam gula kelapa daun pandan daun k...</td></tr><tr><td>Ikan Asam Padeh</td><td>aceh</td><td>Ikan Asam Padeh ikan tongkol sedang potong jd 2, daun kunyit, cabe besar giling, daun jeruk, daun salam, sereh, air Asam kandis, air, bawang merah, bawang pu...</td><td>ikan asam padeh ikan tongkol sedang jd daun kunyit cabe besar giling daun jeruk daun salam sereh asam kandis bawang merah bawang putih jahe lengkuas ketumbar...</td><td>ikan asam padeh ikan tongkol sedang jd daun kunyit cabai besar giling daun jeruk daun salam serai asam kandis bawang merah bawang putih jahe lengkuas ketumba...</td></tr><tr><td>Boh Manok Teudeudah (Pepes Telur Khas Aceh)</td><td>aceh</td><td>Boh Manok Teudeudah (Pepes Telur Khas Aceh) telur ayam, telur bebek, bawang merah, daun jeruk, iris halus, cabe rawit merah (sesuai selera), asam sunti, gara...</td><td>boh manok teudeudah pepes telur khas aceh telur ayam telur bebek bawang merah daun jeruk halus cabe rawit merah sesuai selera asam sunti garam haluskan asam...</td><td>boh manok teudeudah pepes telur khas aceh telur ayam telur bebek bawang merah daun jeruk halus cabai rawit sesuai selera asam sunti garam haluskan asam sunti...</td></tr><tr><td>Asam Padeh Ikan Tongkol Kacang Panjang</td><td>aceh</td><td>Asam Padeh Ikan Tongkol Kacang Panjang ikan tongkol, cabai merah, cabai rawit, bawang putih, bawang merah, serai, daun salam, daun kunyit, jahe, lengkuas, as...</td><td>asam padeh ikan tongkol kacang panjang ikan tongkol cabai merah cabai rawit bawang putih bawang merah serai daun salam daun kunyit jahe lengkuas asam kandis...</td><td>asam padeh ikan tongkol kacang panjang ikan tongkol cabai cabai rawit bawang putih bawang merah serai daun salam daun kunyit jahe lengkuas asam kandis asam b...</td></tr><tr><td>Asam Padeh Kakap (kids friendly tidak padeh)</td><td>aceh</td><td>Asam Padeh Kakap (kids friendly tidak padeh) ikan kakap, jeruk nipis, lengkuas, memarkan, daun salam, daun jeruk, buang tulang daun, daun kunyit (jika ada),...</td><td>asam padeh kakap kids friendly tidak padeh ikan kakap jeruk nipis lengkuas memarkan daun salam daun jeruk buang tulang daun daun kunyit garam penyedap bawang...</td><td>asam padeh kakap kids friendly tidak padeh ikan kakap jeruk nipis lengkuas memarkan daun salam daun jeruk buang tulang daun daun kunyit garam penyedap bawang...</td></tr></tbody></table></div>
+
+  <h2>Top 10 Daerah Berdasarkan Jumlah Resep</h2>
+  <div class="table-wrap"><table><thead><tr><th>asal</th><th>jumlah_resep</th><th>contoh_judul</th><th>kata_sering_muncul</th></tr></thead><tbody><tr><td>sulawesi utara</td><td>989</td><td>Ayam woku kemangi; Ayam Woku; Ayam Woku; Ayam Woku Khas Manado; Sup Brenebon</td><td>daun (5246), ayam (3629), bawang (3391), bumbu (2569), jeruk (2283), cabai (2185), kemangi (1983), garam (1840), merah (1553), serai (1524)</td></tr><tr><td>jawa tengah</td><td>988</td><td>Krengsengan Kambing; Krengsengan Daging Sapi; Opor Ayam Bakar; Pecel Jateng dengan Kecombrang; Krengsengan Daging Sapi</td><td>bawang (2791), daun (2727), bumbu (2708), ayam (2528), garam (1810), santan (1642), merah (1635), gula (1491), putih (1388), salam (1268)</td></tr><tr><td>jawa barat</td><td>987</td><td>Pepes Ikan Cakalang; Pepes Tahu Udang; Pepes Ikan Nila; PEPES AYAM khas sunda; Pepes Tahu Jamur Pindang Kemangi</td><td>daun (3770), bawang (2734), bumbu (2151), cabai (1959), ikan (1623), garam (1520), merah (1502), putih (1449), pisang (1263), pepes (1251)</td></tr><tr><td>sumatera barat</td><td>985</td><td>Cumi Lado Mudo; Terong lado mudo; Rendang; Asam Padeh Ikan; Abon rendang ayam</td><td>bumbu (2872), daun (2721), bawang (2382), daging (1850), cabai (1623), santan (1615), garam (1586), merah (1436), rendang (1389), jeruk (1269)</td></tr><tr><td>DIY</td><td>982</td><td>Krengsengan Sapi; Gudeg Nangka Telur (dimasak dengan Teh); 242. Gudeg Aroma Teh; Gudeg Aroma Teh; 17. Gudeg Nangka Teh Celup</td><td>daun (2816), bawang (2699), bumbu (2581), cabai (1884), merah (1879), garam (1771), gula (1695), putih (1381), salam (1271), jeruk (1238)</td></tr><tr><td>jawa timur</td><td>981</td><td>Krengsengan Sapi; Krengsengan Rempelo dan Hati Ayam Nostalgia; Krengsengan Daging Sapi (Kids Friendly); Sego Gudangan (nasi urap); Rawon daging bumbu instan soto</td><td>bawang (2826), bumbu (2630), daun (2520), garam (1708), cabai (1456), merah (1426), gula (1343), daging (1331), putih (1312), jeruk (1148)</td></tr><tr><td>bali</td><td>844</td><td>Sambal bajak jengkol+ayam sisit; 87. Plecing Kangkung; Betutu enak pas di lidah üòõ; Sayur Jukut Bejek / Plecing Kacang Panjang; Ayam Betutu Super Pedas</td><td>ayam (2290), bawang (1969), bumbu (1915), cabai (1801), garam (1690), jeruk (1416), merah (1321), daun (1264), gula (1149), kangkung (1129)</td></tr><tr><td>aceh</td><td>494</td><td>Asam Padeh Ikan; Asam padeh ikan tongkol; Asam Padeh Daging; Asam Padeh Ikan Padang; Ayam Tangkap (Aceh)</td><td>daun (1737), bawang (1336), ikan (1195), asam (1163), bumbu (1076), cabai (996), jeruk (928), garam (912), merah (780), kunyit (700)</td></tr><tr><td>riau</td><td>394</td><td>Asam Padeh Ikan; Asam padeh ikan tongkol; Asam Padeh Ikan Padang; Ikan Asam Padeh; Asam Padeh Ikan Tongkol Kacang Panjang</td><td>daun (1279), ikan (1176), bawang (1065), asam (1000), bumbu (835), cabai (758), garam (726), jeruk (722), kunyit (592), merah (577)</td></tr><tr><td>sumatera selatan</td><td>334</td><td>Tempoyak ikan mujair; Seruit Tempoyak Lampung; Gulai Jruek Drien / pekasam durian; Sambal (Rendang) Buncis Ampela Ati Khas Palembang; Sate Ikan Kukus Khas Palembang</td><td>bawang (821), tempoyak (725), ikan (723), cabai (689), garam (614), gula (487), daun (465), bumbu (462), merah (420), putih (367)</td></tr></tbody></table></div>
+
+  <h2>Visualisasi</h2>
+  <p>Bar chart jumlah makanan per daerah:</p>
+  <img src="jumlah_makanan_per_daerah.png" alt="Jumlah makanan per daerah">
+
+  <h2>File Output</h2>
+  <div class="table-wrap"><table><thead><tr><th>File output</th></tr></thead><tbody><tr><td>dataset_hasil_preprocessing.csv</td></tr><tr><td>hasil_sebelum_sesudah_preprocessing.csv</td></tr><tr><td>hasil_ringkas_mudah_dibaca.csv</td></tr><tr><td>ringkasan_makanan_berdasarkan_asal.csv</td></tr><tr><td>kamus_stopword.txt</td></tr><tr><td>kamus_normalisasi.csv</td></tr><tr><td>jumlah_makanan_per_daerah.png</td></tr><tr><td>laporan_praktikum.md</td></tr><tr><td>laporan_praktikum.html</td></tr><tr><td>index.html</td></tr></tbody></table></div>
+
+  <h2>Kesimpulan</h2>
+  <p>Preprocessing menghasilkan teks yang lebih bersih dan ringkas. Normalisasi menyamakan variasi istilah bahan, misalnya <code>cabe</code>, <code>cabe merah</code>, dan <code>cabai merah keriting</code> menjadi <code>cabai</code>. Pengelompokan berdasarkan <code>asal</code> memudahkan analisis distribusi resep dan bahan yang sering muncul di tiap daerah.</p>
+</main>
+</body>
+</html>
